@@ -244,12 +244,19 @@ footer {
 .react-aria-Dialog {
   background: white;
   border-radius: 20px;
-  max-width: min(90vw, 600px);
   max-height: 90vh;
   overflow: auto;
   position: relative;
   animation: slideIn 0.3s ease;
   width: 100%;
+}
+
+/* Override for iframe dialog specifically */
+.iframe-form-container .react-aria-Modal .react-aria-Dialog {
+  max-width: none;
+  max-height: 95vh;
+  width: 1400px;
+  height: 1200px;
 }
 
 /* Responsive Design */
