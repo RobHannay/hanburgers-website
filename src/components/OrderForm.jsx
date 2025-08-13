@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import { Button, Form, TextField, Label, Input, TextArea, Select, SelectValue, ListBox, ListBoxItem } from 'react-aria-components'
 import './OrderForm.css'
 
-const OrderForm = () => {
+const OrderForm = ({ onClose }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -49,12 +50,15 @@ const OrderForm = () => {
           <p><strong>Estimated Delivery:</strong> 25-30 minutes</p>
           <p><strong>Order Total:</strong> ${(parseFloat(formData.quantity) * 14.99).toFixed(2)}</p>
         </div>
-        <button 
+        <Button 
           className="track-order-btn"
-          onClick={() => alert('Order tracking coming soon!')}
+          onPress={() => {
+            alert('Order tracking coming soon!')
+            onClose?.()
+          }}
         >
           Track Your Order
-        </button>
+        </Button>
       </div>
     )
   }
@@ -228,9 +232,9 @@ const OrderForm = () => {
           </div>
         </div>
 
-        <button type="submit" className="submit-order-btn">
+        <Button type="submit" className="submit-order-btn">
           🍔 Place Order - $14.99
-        </button>
+        </Button>
       </form>
     </div>
   )

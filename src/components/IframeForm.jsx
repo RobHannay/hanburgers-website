@@ -1,18 +1,9 @@
-import { useState, useRef } from 'react'
-import OrderForm from './OrderForm'
+import { useRef } from 'react'
+import { Button, DialogTrigger, Modal, Dialog, Heading } from 'react-aria-components'
 import './IframeForm.css'
 
 const IframeForm = () => {
-  const [showIframe, setShowIframe] = useState(false)
   const iframeRef = useRef(null)
-
-  const handleShowIframe = () => {
-    setShowIframe(true)
-  }
-
-  const handleCloseIframe = () => {
-    setShowIframe(false)
-  }
 
   const createFormHTML = () => {
     return `
@@ -238,31 +229,34 @@ const IframeForm = () => {
   return (
     <div className="iframe-form-container">
       <div className="iframe-demo">
-        <h3>🖼️ Iframe Order Form Demo</h3>
+        <Heading className="iframe-title">🖼️ Iframe Order Form Demo</Heading>
         <p>This demonstrates how the order form can be embedded as an iframe in any website.</p>
         
-        <button className="show-iframe-btn" onClick={handleShowIframe}>
-          Open Iframe Form
-        </button>
-        
-        {showIframe && (
-          <div className="iframe-modal">
-            <div className="iframe-modal-content">
-              <button className="close-iframe" onClick={handleCloseIframe}>
-                ×
-              </button>
-              <iframe
-                ref={iframeRef}
-                title="Hanburgers Order Form"
-                className="order-iframe"
-                srcDoc={createFormHTML()}
-                width="100%"
-                height="600"
-                frameBorder="0"
-              />
-            </div>
-          </div>
-        )}
+        <DialogTrigger>
+          <Button className="show-iframe-btn">
+            Open Iframe Form
+          </Button>
+          <Modal isDismissable>
+            <Dialog>
+              {({ close }) => (
+                <div className="iframe-modal-content">
+                  <Button className="close-iframe" onPress={close}>
+                    ×
+                  </Button>
+                  <iframe
+                    ref={iframeRef}
+                    title="Hanburgers Order Form"
+                    className="order-iframe"
+                    srcDoc={createFormHTML()}
+                    width="100%"
+                    height="600"
+                    frameBorder="0"
+                  />
+                </div>
+              )}
+            </Dialog>
+          </Modal>
+        </DialogTrigger>
       </div>
       
       <div className="iframe-info">

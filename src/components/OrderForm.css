@@ -234,18 +234,104 @@
 @media (max-width: 768px) {
   .order-form-container {
     padding: 1rem;
+    max-width: 100%;
   }
   
   .form-title {
-    font-size: 2rem;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+  }
+  
+  .form-subtitle {
+    font-size: 1rem;
   }
   
   .form-row {
     grid-template-columns: 1fr;
+    gap: 0;
   }
   
   .form-section {
-    padding: 1.5rem;
+    padding: 1.5rem 1rem;
+    margin-bottom: 0;
+  }
+  
+  .form-section h3 {
+    font-size: 1.2rem;
+  }
+  
+  .payment-options {
+    gap: 0.8rem;
+  }
+  
+  .radio-option {
+    padding: 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .submit-order-btn {
+    font-size: 1.1rem;
+    padding: 0.9rem 1.5rem;
+  }
+  
+  .order-success {
+    padding: 2rem 1rem;
+  }
+  
+  .success-icon {
+    font-size: 3.5rem;
+  }
+  
+  .order-success h2 {
+    font-size: 2rem;
+  }
+  
+  .order-success p {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-form-container {
+    padding: 0.5rem;
+  }
+  
+  .form-title {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+  
+  .form-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-section {
+    padding: 1rem 0.8rem;
+    border-radius: 10px;
+  }
+  
+  .form-section h3 {
+    font-size: 1.1rem;
+  }
+  
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.6rem;
+    font-size: 0.9rem;
+  }
+  
+  .radio-option {
+    padding: 0.7rem;
+    font-size: 0.85rem;
+  }
+  
+  .submit-order-btn {
+    font-size: 1rem;
+    padding: 0.8rem 1.3rem;
+  }
+  
+  .order-success {
+    padding: 1.5rem 0.8rem;
   }
   
   .success-icon {
@@ -253,7 +339,21 @@
   }
   
   .order-success h2 {
-    font-size: 2rem;
+    font-size: 1.8rem;
+  }
+  
+  .order-success p {
+    font-size: 1rem;
+  }
+  
+  .order-details {
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .track-order-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
   }
 }
 

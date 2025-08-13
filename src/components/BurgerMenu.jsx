@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Button, DialogTrigger, Modal, Dialog, Heading } from 'react-aria-components'
 import './BurgerMenu.css'
 
 const burgers = [
@@ -53,49 +53,46 @@ const burgers = [
 ]
 
 const BurgerMenu = () => {
-  const [selectedBurger, setSelectedBurger] = useState(null)
-
   return (
     <div className="burger-menu">
       <div className="menu-grid">
         {burgers.map((burger) => (
-          <div 
-            key={burger.id} 
-            className={`burger-card ${burger.popular ? 'popular' : ''}`}
-            onClick={() => setSelectedBurger(burger)}
-          >
-            {burger.popular && <div className="popular-badge">Popular!</div>}
-            <div className="burger-emoji">{burger.image}</div>
-            <h3 className="burger-name">{burger.name}</h3>
-            <p className="burger-description">{burger.description}</p>
-            <div className="burger-price">{burger.price}</div>
-            <button className="add-to-cart-btn">Add to Cart</button>
-          </div>
+          <DialogTrigger key={burger.id}>
+            <div className={`burger-card ${burger.popular ? 'popular' : ''}`}>
+              {burger.popular && <div className="popular-badge">Popular!</div>}
+              <div className="burger-emoji">{burger.image}</div>
+              <h3 className="burger-name">{burger.name}</h3>
+              <p className="burger-description">{burger.description}</p>
+              <div className="burger-price">{burger.price}</div>
+              <Button className="add-to-cart-btn">Add to Cart</Button>
+            </div>
+            <Modal isDismissable>
+              <Dialog>
+                {({ close }) => (
+                  <div className="burger-modal">
+                    <Button className="close-modal" onPress={close}>×</Button>
+                    <div className="modal-burger-emoji">{burger.image}</div>
+                    <Heading className="modal-burger-name">{burger.name}</Heading>
+                    <p className="modal-description">{burger.description}</p>
+                    <div className="modal-price">{burger.price}</div>
+                    <div className="quantity-selector">
+                      <label htmlFor="quantity">Quantity:</label>
+                      <select id="quantity">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                      </select>
+                    </div>
+                    <Button className="modal-add-to-cart" onPress={close}>Add to Cart</Button>
+                  </div>
+                )}
+              </Dialog>
+            </Modal>
+          </DialogTrigger>
         ))}
       </div>
-
-      {selectedBurger && (
-        <div className="burger-modal-overlay" onClick={() => setSelectedBurger(null)}>
-          <div className="burger-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="close-modal" onClick={() => setSelectedBurger(null)}>×</button>
-            <div className="modal-burger-emoji">{selectedBurger.image}</div>
-            <h2>{selectedBurger.name}</h2>
-            <p className="modal-description">{selectedBurger.description}</p>
-            <div className="modal-price">{selectedBurger.price}</div>
-            <div className="quantity-selector">
-              <label htmlFor="quantity">Quantity:</label>
-              <select id="quantity">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-              </select>
-            </div>
-            <button className="modal-add-to-cart">Add to Cart</button>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

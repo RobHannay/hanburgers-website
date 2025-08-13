@@ -4,7 +4,7 @@
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
   gap: 2rem;
   margin-top: 2rem;
 }
@@ -203,27 +203,114 @@
   box-shadow: 0 10px 20px rgba(0,0,0,0.2);
 }
 
+.modal-burger-name {
+  color: #333;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .menu-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
   }
   
   .burger-card {
     padding: 1.5rem;
   }
   
+  .burger-emoji {
+    font-size: 3rem;
+  }
+  
+  .burger-name {
+    font-size: 1.3rem;
+  }
+  
+  .burger-description {
+    font-size: 0.9rem;
+  }
+  
+  .burger-price {
+    font-size: 1.3rem;
+  }
+  
   .burger-modal {
     padding: 2rem;
     margin: 1rem;
+    max-width: 90vw;
   }
   
   .modal-burger-emoji {
     font-size: 4rem;
   }
   
-  .burger-modal h2 {
+  .modal-burger-name {
     font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .burger-card {
+    padding: 1rem;
+  }
+  
+  .burger-emoji {
+    font-size: 2.5rem;
+  }
+  
+  .burger-name {
+    font-size: 1.2rem;
+  }
+  
+  .burger-description {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  
+  .burger-price {
+    font-size: 1.2rem;
+  }
+  
+  .add-to-cart-btn {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .burger-modal {
+    padding: 1.5rem;
+    margin: 0.5rem;
+  }
+  
+  .modal-burger-emoji {
+    font-size: 3rem;
+  }
+  
+  .modal-burger-name {
+    font-size: 1.3rem;
+  }
+  
+  .modal-description {
+    font-size: 1rem;
+  }
+  
+  .modal-price {
+    font-size: 1.5rem;
+  }
+  
+  .quantity-selector {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .modal-add-to-cart {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
   }
 }

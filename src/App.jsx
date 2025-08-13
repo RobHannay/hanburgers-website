@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Button, DialogTrigger, Modal, Dialog } from 'react-aria-components'
 import Logo from './components/Logo'
 import BurgerMenu from './components/BurgerMenu'
 import OrderForm from './components/OrderForm'
@@ -6,8 +6,6 @@ import IframeForm from './components/IframeForm'
 import './App.css'
 
 function App() {
-  const [showOrderForm, setShowOrderForm] = useState(false)
-
   return (
     <div className="app">
       <header className="hero">
@@ -15,12 +13,23 @@ function App() {
           <Logo size={150} className="logo-bounce" />
           <h1 className="title">Hanburgers</h1>
           <p className="subtitle">Gourmet burgers crafted with love</p>
-          <button 
-            className="cta-button"
-            onClick={() => setShowOrderForm(true)}
-          >
-            Order Now
-          </button>
+          <DialogTrigger>
+            <Button className="cta-button">
+              Order Now
+            </Button>
+            <Modal isDismissable>
+              <Dialog>
+                {({ close }) => (
+                  <div className="modal-content">
+                    <Button className="close-button" onPress={close}>
+                      ×
+                    </Button>
+                    <OrderForm onClose={close} />
+                  </div>
+                )}
+              </Dialog>
+            </Modal>
+          </DialogTrigger>
         </div>
         <div className="hero-bg"></div>
       </header>
@@ -62,20 +71,6 @@ function App() {
       <footer>
         <p>&copy; 2024 Hanburgers. All rights reserved.</p>
       </footer>
-
-      {showOrderForm && (
-        <div className="modal-overlay" onClick={() => setShowOrderForm(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button 
-              className="close-button"
-              onClick={() => setShowOrderForm(false)}
-            >
-              ×
-            </button>
-            <OrderForm />
-          </div>
-        </div>
-      )}
     </div>
   )
 }
